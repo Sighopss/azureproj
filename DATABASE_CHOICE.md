@@ -1,0 +1,11 @@
+Azure Cosmos DB
+2. Justification
+Azure Cosmos DB is the best choice for this use case because it natively supports JSON documents through its document data model, allowing seamless storage and querying of the Text Analyzer results without needing to transform the data. Its serverless mode aligns perfectly with the serverless principles of Azure Functions, providing automatic scaling and pay-per-request pricing that's ideal for variable or low-traffic student projects. Additionally, it offers a generous free tier with 1000 RU/s and 25 GB of storage monthly, minimizing costs while providing robust query capabilities for historical analysis.
+3. Alternatives Considered
+
+Azure Table Storage: Evaluated as a simple key-value store that's cost-effective for basic storage, but rejected because it lacks native JSON support and advanced querying features needed for complex analysis results; it's better for flat data without relationships.
+Azure SQL Database: Considered for its relational structure and strong querying, but rejected in favor of NoSQL options since the data is unstructured JSON and doesn't require rigid schemas or joins; SQL would add unnecessary complexity for this scenario.
+Azure Blob Storage: Assessed as a cheap option for unstructured data, but dismissed because it's not a true database—it lacks querying capabilities beyond basic metadata, making it unsuitable for retrieving and analyzing historical JSON results efficiently.
+
+4. Cost Considerations
+Azure Cosmos DB offers a free tier that includes 1000 request units per second (RU/s) and 25 GB of storage per month, which is sufficient for development and low-volume student use without any charges. Beyond the free tier, the serverless mode bills based on actual request units consumed (e.g., around $0.25 per million RU for database operations and $0.04 per GB-month for storage), with no minimum fees or provisioned capacity required. This pay-as-you-go model ensures costs remain minimal for intermittent usage from Azure Functions, scaling automatically without overprovisioning.
